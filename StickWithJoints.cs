@@ -38,43 +38,23 @@ namespace joints
         private void UpdateJointsPoses()
         {
             //переписать получше
-            bool isFirstJointDom;
-            Vector2 submissiveJoint;
-            Vector2 dominantJoint;
             if (!joint1.isImMovingNow && !joint2.isImMovingNow) return;
-            if (joint1.isImMovingNow)
-            {
-                dominantJoint = joint1.pos;
-                submissiveJoint = joint2.pos;
-                isFirstJointDom = true;
-            }
-            else
-            {
-                dominantJoint = joint2.pos;
-                submissiveJoint = joint1.pos;
-                isFirstJointDom = false;
-            }
+            Vector2 dominantJoint = joint1.isImMovingNow ? joint1.pos : joint2.pos;
+            Vector2 submissiveJoint = joint2.isImMovingNow ? joint1.pos : joint2.pos;
 
-            float dx = submissiveJoint.X - dominantJoint.X;
-            float dy = submissiveJoint.Y - dominantJoint.Y;
-            float currentLength = new Vector2(dx, dy).Length();
+            Vector2 delta = submissiveJoint - dominantJoint;
+            float currentLength = delta.Length();
 
-            float coefX = dx / currentLength;
-            float coefY = dy / currentLength;
+            float coefX = delta.X / currentLength;
+            float coefY = delta.Y / currentLength;
 
             float newX = stickLength * coefX;
             float newY = stickLength * coefY;
 
             submissiveJoint = new Vector2(dominantJoint.X + newX, dominantJoint.Y + newY);
-            
-            if (isFirstJointDom)
-            {
-                joint2.pos = submissiveJoint;
-            }
-            else
-            {
-                joint1.pos = submissiveJoint;
-            }
+
+            joint1.pos = joint1.isImMovingNow ? dominantJoint : submissiveJoint;
+            joint2.pos = joint2.isImMovingNow ? dominantJoint : submissiveJoint;
         }
     }
 }

@@ -10,7 +10,7 @@ namespace joints
         private Vector2 pos1;
         private Vector2 pos2;
         private Vector2 center;
-        private Color color = Color.Beige;
+        private Color color = Color.White;
 
         private float stickLength;
         private float stickWidth = 20;
