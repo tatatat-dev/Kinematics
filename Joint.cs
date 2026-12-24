@@ -8,6 +8,7 @@ namespace joints
 
     internal class Joint
     {
+        public int number = -1;
         public bool isImMovingNow = false;
         public Vector2 pos;
         private float radius = 20;

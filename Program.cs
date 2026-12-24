@@ -12,17 +12,25 @@ Color gridColor = new Color(34, 39, 51, 255);
 
 InitWindow(windowWidth, windowHeight, windowName);
 
-StickWithJoints slavik = new StickWithJoints(new Vector2(600, 450), new Vector2(1000, 450), 400);
+JointManager.joints.Add(0, new Joint(new Vector2(400,450)));
+JointManager.joints.Add(1, new Joint(new Vector2(800, 450)));
+JointManager.joints.Add(2, new Joint(new Vector2(1100, 450)));
+JointManager.joints.Add(3, new Joint(new Vector2(1300, 450)));
+JointManager.joints.Add(4, new Joint(new Vector2(1400, 450)));
+
+StickManager.AddStick(JointManager.joints[0], JointManager.joints[1], 400);
+StickManager.AddStick(JointManager.joints[1], JointManager.joints[2], 300);
+StickManager.AddStick(JointManager.joints[2], JointManager.joints[3], 200);
+StickManager.AddStick(JointManager.joints[3], JointManager.joints[4], 100);
 
 while (!WindowShouldClose())
 {
-    slavik.Update();
-
+    StickManager.UpdateAll();
     BeginDrawing();
 
     ClearBackground(backGroundColor);
     MyMethods.DrawGrid2D(50, gridColor);
-    slavik.DrawMe();
+    StickManager.DrawAll();
     EndDrawing();
 }
 
